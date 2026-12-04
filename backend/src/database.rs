@@ -1,6 +1,6 @@
-use std::sync::Arc;
-
 use sqlx::{PgPool, postgres::PgPoolOptions};
+
+use crate::config::Config;
 
 const MAX_CONNECTIONS: u32 = 10;
 
@@ -10,15 +10,15 @@ pub struct AppState {
 }
 
 // Arc for cheap copy, better than clone
-pub async fn connect_db(db_url: &str) -> Arc<AppState> {
+pub async fn connect_db(config: &Config) -> AppState {
     let db = PgPoolOptions::new()
         .max_connections(MAX_CONNECTIONS)
-        .connect(db_url)
+        .connect(&config.database_url)
         .await
         .expect("Unable to connect to db");
 
-    Arc::new(AppState {
+    AppState {
         db,
-        jwt_secret: "".to_string(),
-    })
+        jwt_secret: config.jwt_secret.clone(),
+    }
 }

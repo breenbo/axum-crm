@@ -1,10 +1,16 @@
+use std::sync::Arc;
+
 use dotenvy::dotenv;
 
 use crate::{config::Config, database::connect_db};
 
+mod auth;
 mod config;
 mod database;
 mod error;
+mod health;
+mod router;
+mod user;
 
 #[tokio::main]
 async fn main() {
@@ -16,7 +22,7 @@ async fn main() {
     let config = Config::new();
 
     // 2. connect to db
-    let state = connect_db(&config.database_url).await;
+    let state = connect_db(&config).await;
 
     // 3. run the migrations on the opened dn
     sqlx::migrate!("./migrations")
@@ -25,4 +31,21 @@ async fn main() {
         .expect("unable to run the migrations");
 
     tracing::info!("db is ready");
+
+    // 4. Serve the router
+    let address = format!("127.0.0.1:{}", config.port);
+    let listener = tokio::net::TcpListener::bind(address)
+        .await
+        .expect("Unable to listen to localhost");
+    tracing::info!("Listener is ready");
+
+    // 5. Launch the router, new pointer to state on every connection -> cheap
+    let app = router::create_router(Arc::new(state));
+    tracing::info!("Router is ready");
+
+    // 6. Serve the app
+    axum::serve(listener, app)
+        .await
+        .expect("Unable to launch the server");
+    tracing::info!("App is ready");
 }
