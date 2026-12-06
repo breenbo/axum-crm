@@ -58,7 +58,7 @@ impl From<sqlx::Error> for AppError {
                 } else if db.is_check_violation() {
                     AppError::BadRequest("Invalid input".to_string())
                 } else {
-                    AppError::Internal("Something went wrong".to_string())
+                    AppError::Internal("Error with db".to_string())
                 }
             }
             _ => AppError::Internal("Something went wrong".to_string()),

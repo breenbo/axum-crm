@@ -6,6 +6,7 @@ pub struct Config {
     pub port: u16,
     pub admin_name: String,
     pub admin_password: String,
+    pub admin_email: String,
     pub static_dir: Option<String>,
 }
 
@@ -20,6 +21,7 @@ impl Config {
                 .unwrap_or(3000),
             admin_name: require("admin_name"),
             admin_password: require("admin_password"),
+            admin_email: require("admin_email"),
             static_dir: env::var("STATIC_DIR").ok().filter(|d| !d.is_empty()),
         }
     }

@@ -2,13 +2,14 @@ use std::sync::Arc;
 
 use dotenvy::dotenv;
 
-use crate::{config::Config, database::connect_db};
+use crate::{auth::authentication::create_first_admin, config::Config, database::connect_db};
 
 mod auth;
 mod config;
 mod database;
 mod error;
 mod health;
+mod login;
 mod router;
 mod user;
 
@@ -31,6 +32,8 @@ async fn main() {
         .expect("unable to run the migrations");
 
     tracing::info!("db is ready");
+
+    let _ = create_first_admin(&state.db, &config).await;
 
     // 4. Serve the router
     let address = format!("127.0.0.1:{}", config.port);

@@ -1,0 +1,23 @@
+use std::sync::Arc;
+
+use axum::{Router, http::StatusCode, response::IntoResponse};
+use tower_http::trace::TraceLayer;
+
+use crate::database::AppState;
+use crate::health::router::router as health_router;
+use crate::login::router::router as login_router;
+use crate::user::router::router as user_router;
+
+pub fn create_router(state: Arc<AppState>) -> Router {
+    Router::new()
+        .merge(health_router())
+        .merge(login_router())
+        .merge(user_router())
+        .layer(TraceLayer::new_for_http())
+        .with_state(state)
+        .fallback(not_found)
+}
+
+async fn not_found() -> impl IntoResponse {
+    (StatusCode::NOT_FOUND, "Route not found")
+}
