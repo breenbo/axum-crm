@@ -38,6 +38,7 @@ pub async fn create(
     // validate all input fields with the helper
     required(&input.name, "Name")?; // evaluate with ? to raise an error if needed
     required(&input.email, "Email")?;
+    // needed with the enum ?
     one_of(input.role.as_str(), &["admin", "member"], "Role")?;
 
     if input.password.len() < 8 {
@@ -68,7 +69,7 @@ pub async fn delete_user(
 
     delete_user_db(&state, id).await?;
 
-    Ok(StatusCode::OK)
+    Ok(StatusCode::NO_CONTENT)
 }
 
 // GET /me -> get user data

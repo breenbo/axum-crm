@@ -1,5 +1,6 @@
 use axum::{
     Json,
+    extract::rejection::JsonRejection,
     http::StatusCode,
     response::{IntoResponse, Response},
 };
@@ -63,6 +64,12 @@ impl From<sqlx::Error> for AppError {
             }
             _ => AppError::Internal("Something went wrong".to_string()),
         }
+    }
+}
+// error for extraction json body (missing field, etc.)
+impl From<JsonRejection> for AppError {
+    fn from(rejection: JsonRejection) -> Self {
+        AppError::BadRequest(rejection.body_text())
     }
 }
 

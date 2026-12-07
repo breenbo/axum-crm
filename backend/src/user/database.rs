@@ -15,7 +15,7 @@ pub async fn get_user(state: &Arc<AppState>, user_id: i64) -> AppResult<User> {
         .await
         .map_err(|e| AppError::Internal(e.to_string()))?
         // transform the option -> result to display error not found
-        .ok_or(AppError::NotFound("User not found".into()))?;
+        .ok_or(AppError::NotFound("User".into()))?;
 
     Ok(user)
 }
@@ -43,10 +43,14 @@ pub async fn get_users(state: &Arc<AppState>) -> AppResult<Vec<User>> {
 }
 
 pub async fn delete_user_db(state: &Arc<AppState>, user_id: i64) -> AppResult<()> {
-    sqlx::query("DELETE FROM users WHERE id = $1")
+    let res = sqlx::query("DELETE FROM users WHERE id = $1")
         .bind(user_id)
         .execute(&state.db)
         .await?;
+
+    if res.rows_affected() == 0 {
+        return Err(AppError::NotFound("User".into()));
+    }
 
     Ok(())
 }

@@ -9,6 +9,8 @@ mod config;
 mod database;
 mod error;
 mod health;
+mod helpers;
+mod leads;
 mod login;
 mod router;
 mod user;

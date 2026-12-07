@@ -5,6 +5,7 @@ use tower_http::trace::TraceLayer;
 
 use crate::database::AppState;
 use crate::health::router::router as health_router;
+use crate::leads::router::router as leads_router;
 use crate::login::router::router as login_router;
 use crate::user::router::router as user_router;
 
@@ -13,6 +14,7 @@ pub fn create_router(state: Arc<AppState>) -> Router {
         .merge(health_router())
         .merge(login_router())
         .merge(user_router())
+        .merge(leads_router())
         .layer(TraceLayer::new_for_http())
         .with_state(state)
         .fallback(not_found)

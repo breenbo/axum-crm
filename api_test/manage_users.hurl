@@ -27,3 +27,4 @@ Content-type: application/json
 
 DELETE http://127.0.0.1:8080/users/2
 Authorization: Bearer {{auth_token}}
+HTTP 204
