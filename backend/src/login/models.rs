@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::user::model::User;
+use crate::user::models::User;
 
 // ----- LOGIN -----
 #[derive(Deserialize)]

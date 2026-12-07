@@ -1,4 +1,4 @@
 pub mod database;
-mod handler;
-pub mod model;
+mod handlers;
+pub mod models;
 pub mod router;

@@ -4,7 +4,7 @@ use crate::{
     auth::authentication::hash_password,
     database::AppState,
     error::{AppError, AppResult},
-    user::model::{NewUser, UpdateMe, User},
+    user::models::{NewUser, UpdateMe, User},
 };
 
 pub async fn get_user(state: &Arc<AppState>, user_id: i64) -> AppResult<User> {

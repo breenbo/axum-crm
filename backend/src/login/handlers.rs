@@ -6,7 +6,7 @@ use crate::{
     auth::authentication::{create_token, verify_password},
     database::AppState,
     error::{AppError, AppResult},
-    user::{database::get_user, model::UserWithHash},
+    user::{database::get_user, models::UserWithHash},
 };
 
 use super::models::{LoginInput, LoginResponse};

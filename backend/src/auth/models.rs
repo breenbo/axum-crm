@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use crate::{
     database::AppState,
     error::{AppError, AppResult},
-    user::model::UserRole,
+    user::models::UserRole,
 };
 
 // ----- AUTH -----

@@ -5,7 +5,7 @@ use axum::{
     routing::{delete, get, put},
 };
 
-use super::handler::{create, delete_user, list, me, update_me, update_password};
+use super::handlers::{create, delete_user, list, me, update_me, update_password};
 use crate::database::AppState;
 
 pub fn router() -> Router<Arc<AppState>> {

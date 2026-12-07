@@ -10,7 +10,7 @@ use super::{
     database::{
         create_user, get_hashed_password, get_user, get_users, update_password_db, update_user_me,
     },
-    model::{ChangePasswordInput, NewUser, UpdateMe, User},
+    models::{ChangePasswordInput, NewUser, UpdateMe, User},
 };
 use crate::{
     auth::{authentication::verify_password, models::AuthUser},
