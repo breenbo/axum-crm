@@ -29,17 +29,17 @@ pub async fn get_customer(state: &Arc<AppState>, id: i64) -> AppResult<Customer>
         .ok_or(AppError::NotFound("Customer".into()))
 }
 
-pub async fn create_customer(state: &Arc<AppState>, input: CustomerInput) -> AppResult<Customer> {
+pub async fn create_customer(state: &Arc<AppState>, input: &CustomerInput) -> AppResult<Customer> {
     let res = sqlx::query_as::<_, Customer>(
         "INSERT INTO customers (name, email, company, phone, notes) 
             VALUES ($1,$2,$3,$4,$5) 
             RETURNING *",
     )
-    .bind(input.name)
-    .bind(input.email)
-    .bind(input.company)
-    .bind(input.phone)
-    .bind(input.notes)
+    .bind(&input.name)
+    .bind(&input.email)
+    .bind(&input.company)
+    .bind(&input.phone)
+    .bind(&input.notes)
     .fetch_one(&state.db)
     .await?;
 
@@ -49,18 +49,19 @@ pub async fn create_customer(state: &Arc<AppState>, input: CustomerInput) -> App
 pub async fn update_customer(
     state: &Arc<AppState>,
     id: i64,
-    input: CustomerInput,
+    input: &CustomerInput,
 ) -> AppResult<Customer> {
     let res = sqlx::query_as::<_, Customer>(
         "UPDATE customers 
             SET name=$1, email=$2, company=$3, phone=$4, notes=$5 
-            WHERE id=$6",
+            WHERE id=$6
+            RETURNING *",
     )
-    .bind(input.name)
-    .bind(input.email)
-    .bind(input.company)
-    .bind(input.phone)
-    .bind(input.notes)
+    .bind(&input.name)
+    .bind(&input.email)
+    .bind(&input.company)
+    .bind(&input.phone)
+    .bind(&input.notes)
     .bind(id)
     .fetch_optional(&state.db)
     .await?

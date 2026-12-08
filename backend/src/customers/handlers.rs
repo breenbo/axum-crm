@@ -39,11 +39,12 @@ pub async fn create(
     State(state): State<Arc<AppState>>,
     _user: AuthUser,
     Json(input): Json<CustomerInput>,
-) -> AppResult<Json<Customer>> {
+) -> AppResult<(StatusCode, Json<Customer>)> {
     input.validate()?;
-    let res = create_customer(&state, input).await?;
 
-    Ok(Json(res))
+    let res = create_customer(&state, &input).await?;
+
+    Ok((StatusCode::CREATED, Json(res)))
 }
 
 // PUT /customers/{id}
@@ -52,11 +53,12 @@ pub async fn update(
     _user: AuthUser,
     Path(id): Path<i64>,
     Json(input): Json<CustomerInput>,
-) -> AppResult<Json<Customer>> {
+) -> AppResult<(StatusCode, Json<Customer>)> {
     input.validate()?;
-    let res = update_customer(&state, id, input).await?;
 
-    Ok(Json(res))
+    let res = update_customer(&state, id, &input).await?;
+
+    Ok((StatusCode::OK, Json(res)))
 }
 
 // DELETE /customers/{id}
