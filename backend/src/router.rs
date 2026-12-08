@@ -3,6 +3,7 @@ use std::sync::Arc;
 use axum::{Router, http::StatusCode, response::IntoResponse};
 use tower_http::trace::TraceLayer;
 
+use crate::customers::router::router as customer_router;
 use crate::database::AppState;
 use crate::health::router::router as health_router;
 use crate::leads::router::router as leads_router;
@@ -15,6 +16,7 @@ pub fn create_router(state: Arc<AppState>) -> Router {
         .merge(login_router())
         .merge(user_router())
         .merge(leads_router())
+        .merge(customer_router())
         .layer(TraceLayer::new_for_http())
         .with_state(state)
         .fallback(not_found)

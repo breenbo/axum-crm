@@ -7,12 +7,14 @@ use axum::{
 };
 
 use super::{
-    database::{create_lead, delete_lead, get_lead, get_leads, update_lead},
+    database::{
+        convert_lead_to_customer, create_lead, delete_lead, get_lead, get_leads, update_lead,
+    },
     models::Lead,
 };
 use crate::{
-    auth::models::AuthUser, database::AppState, error::AppResult, helpers::SearchQuery,
-    leads::models::LeadInput,
+    auth::models::AuthUser, customers::models::Customer, database::AppState, error::AppResult,
+    helpers::SearchQuery, leads::models::LeadInput,
 };
 
 // GET /leads?q=
@@ -76,4 +78,15 @@ pub async fn remove(
     delete_lead(&state, id).await?;
 
     Ok(StatusCode::NO_CONTENT)
+}
+
+// POST /leads/{id}/convert: convert lead to customer
+pub async fn convert(
+    State(state): State<Arc<AppState>>,
+    _user: AuthUser,
+    Path(id): Path<i64>,
+) -> AppResult<(StatusCode, Json<Customer>)> {
+    let res = convert_lead_to_customer(&state, id).await?;
+
+    Ok((StatusCode::CREATED, Json(res)))
 }

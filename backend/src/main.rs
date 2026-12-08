@@ -6,6 +6,7 @@ use crate::{auth::authentication::create_first_admin, config::Config, database::
 
 mod auth;
 mod config;
+mod customers;
 mod database;
 mod error;
 mod health;
