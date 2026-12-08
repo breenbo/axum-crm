@@ -16,7 +16,7 @@ pub enum Source {
     SocialMedia,
 }
 
-#[derive(PartialEq, sqlx::Type, Serialize, Deserialize, Debug, Clone)]
+#[derive(PartialEq, sqlx::Type, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 #[sqlx(type_name = "text", rename_all = "lowercase")]
 pub enum Stage {

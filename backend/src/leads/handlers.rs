@@ -50,7 +50,7 @@ pub async fn create(
 ) -> AppResult<(StatusCode, Json<Lead>)> {
     input.validate()?;
 
-    let created = create_lead(&state, input).await?;
+    let created = create_lead(&state, &input).await?;
 
     Ok((StatusCode::CREATED, Json(created)))
 }
@@ -61,12 +61,12 @@ pub async fn update(
     _user: AuthUser,
     Path(id): Path<i64>,
     Json(input): Json<LeadInput>,
-) -> AppResult<Json<Lead>> {
+) -> AppResult<(StatusCode, Json<Lead>)> {
     input.validate()?;
 
-    let updated = update_lead(&state, id, input).await?;
+    let updated = update_lead(&state, id, &input).await?;
 
-    Ok(Json(updated))
+    Ok((StatusCode::OK, Json(updated)))
 }
 
 // DELETE /leads/{id}

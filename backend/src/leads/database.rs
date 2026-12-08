@@ -1,12 +1,11 @@
 use std::sync::Arc;
 
-use super::models::Lead;
+use super::models::{Lead, LeadInput};
 use crate::{
     customers::models::Customer,
     database::AppState,
     error::{AppError, AppResult},
     helpers::SearchQuery,
-    leads::models::LeadInput,
 };
 
 pub async fn get_leads(state: &Arc<AppState>, query: SearchQuery) -> AppResult<Vec<Lead>> {
@@ -30,7 +29,7 @@ pub async fn get_lead(state: &Arc<AppState>, id: i64) -> AppResult<Lead> {
         .ok_or(AppError::NotFound("Lead".into()))
 }
 
-pub async fn create_lead(state: &Arc<AppState>, input: LeadInput) -> AppResult<Lead> {
+pub async fn create_lead(state: &Arc<AppState>, input: &LeadInput) -> AppResult<Lead> {
     let created = sqlx::query_as::<_, Lead>(
         "INSERT INTO leads (name,email,company,phone,source,stage,status) 
             VALUES ($1,$2,$3,$4,$5,$6,$7) 
@@ -40,16 +39,16 @@ pub async fn create_lead(state: &Arc<AppState>, input: LeadInput) -> AppResult<L
     .bind(input.email.trim().to_lowercase())
     .bind(input.company.trim())
     .bind(input.phone.trim())
-    .bind(input.source)
-    .bind(input.stage)
-    .bind(input.status)
+    .bind(&input.source)
+    .bind(&input.stage)
+    .bind(&input.status)
     .fetch_one(&state.db)
     .await?;
 
     Ok(created)
 }
 
-pub async fn update_lead(state: &Arc<AppState>, id: i64, input: LeadInput) -> AppResult<Lead> {
+pub async fn update_lead(state: &Arc<AppState>, id: i64, input: &LeadInput) -> AppResult<Lead> {
     let updated = sqlx::query_as::<_, Lead>(
         "UPDATE leads
             SET name = $1, email = $2, company = $3, phone = $4, source = $5, stage = $6, status = $7
@@ -60,9 +59,9 @@ pub async fn update_lead(state: &Arc<AppState>, id: i64, input: LeadInput) -> Ap
     .bind(input.email.trim().to_lowercase())
     .bind(input.company.trim())
     .bind(input.phone.trim())
-    .bind(input.source)
-    .bind(input.stage)
-    .bind(input.status)
+    .bind(&input.source)
+    .bind(&input.stage)
+    .bind(&input.status)
     .bind(id)
     .fetch_optional(&state.db)
     .await?
@@ -93,7 +92,7 @@ pub async fn convert_lead_to_customer(state: &Arc<AppState>, id: i64) -> AppResu
         // the fetch is on the transaction, NOT the state.db
         .fetch_optional(&mut *tx)
         .await?
-        .ok_or(AppError::NotFound("Lead not found".into()))?;
+        .ok_or(AppError::NotFound("Lead".into()))?;
 
     let customer = sqlx::query_as::<_, Customer>(
         "INSERT INTO customers (name, company, email, phone, notes) 

@@ -20,7 +20,7 @@ pub async fn get_user(state: &Arc<AppState>, user_id: i64) -> AppResult<User> {
     Ok(user)
 }
 
-pub async fn create_user(state: &Arc<AppState>, input: NewUser) -> AppResult<User> {
+pub async fn create_user(state: &Arc<AppState>, input: &NewUser) -> AppResult<User> {
     let created = sqlx::query_as::<_, User>(
         "INSERT INTO users (name,email,role,password_hash) VALUES ($1,$2,$3,$4) RETURNING id, name, email, role, created_at",
     )

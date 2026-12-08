@@ -47,7 +47,7 @@ pub async fn create(
         ));
     }
 
-    let created = create_user(&state, input).await?;
+    let created = create_user(&state, &input).await?;
 
     Ok((StatusCode::OK, Json(created)))
 }
