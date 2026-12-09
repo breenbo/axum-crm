@@ -8,6 +8,7 @@ mod auth;
 mod config;
 mod customers;
 mod database;
+mod deals;
 mod error;
 mod health;
 mod helpers;
