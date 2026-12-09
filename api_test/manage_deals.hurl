@@ -15,7 +15,7 @@ auth_token: jsonpath "$.token"
 GET http://127.0.0.1:8080/deals
 Authorization: Bearer {{auth_token}}
 
-GET http://127.0.0.1:8080/deals?q=new
+GET http://127.0.0.1:8080/deals?q=andes
 Authorization: Bearer {{auth_token}}
 
 GET http://127.0.0.1:8080/deals/4

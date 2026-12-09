@@ -4,6 +4,7 @@ use dotenvy::dotenv;
 
 use crate::{auth::authentication::create_first_admin, config::Config, database::connect_db};
 
+mod activities;
 mod auth;
 mod config;
 mod customers;

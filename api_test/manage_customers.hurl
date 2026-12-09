@@ -15,6 +15,9 @@ auth_token: jsonpath "$.token"
 GET http://127.0.0.1:8080/customers
 Authorization: Bearer {{auth_token}}
 
+GET http://127.0.0.1:8080/customers?q=baltic
+Authorization: Bearer {{auth_token}}
+
 POST http://127.0.0.1:8080/customers
 Authorization: Bearer {{auth_token}}
 Content-type: application/json
