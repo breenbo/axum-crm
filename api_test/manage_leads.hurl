@@ -76,3 +76,25 @@ HTTP 204
 DELETE http://127.0.0.1:8080/leads/999
 Authorization: Bearer {{auth_token}}
 HTTP 404
+
+#
+# convert lead to customer
+#
+POST http://127.0.0.1:8080/leads
+Authorization: Bearer {{auth_token}}
+Content-type: application/json
+{
+  "name": "lead name",
+  "company": "company",
+  "email": "email",
+  "phone": "phone",
+  "stage": "new",
+  "status": "active",
+  "source": "website"
+}
+HTTP 201
+[Captures]
+lead_id: jsonpath "$.id"
+
+POST http://127.0.0.1:8080/leads/{{lead_id}}/convert
+Authorization: Bearer {{auth_token}}

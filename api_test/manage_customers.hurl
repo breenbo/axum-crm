@@ -19,7 +19,7 @@ POST http://127.0.0.1:8080/customers
 Authorization: Bearer {{auth_token}}
 Content-type: application/json
 {
-  "name": "lead name",
+  "name": "customer name",
   "email": "email",
   "company": "company",
   "phone": "phone",
@@ -29,12 +29,12 @@ HTTP 201
 [Captures]
 customer_id: jsonpath "$.id"
 
-#update the lead
+#update the customer
 PUT http://127.0.0.1:8080/customers/{{customer_id}}
 Authorization: Bearer {{auth_token}}
 Content-type: application/json
 {
-  "name": "lead name updated 2",
+  "name": "customer name updated 2",
   "email": "email updated",
   "company": "company updated",
   "phone": "phone updated",
