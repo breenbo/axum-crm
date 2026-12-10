@@ -15,6 +15,7 @@ mod health;
 mod helpers;
 mod leads;
 mod login;
+mod reports;
 mod router;
 mod user;
 

@@ -135,15 +135,15 @@ pub async fn update_act(
     Ok(act)
 }
 
-pub async fn delete(state: &Arc<AppState>, user: &AuthUser, id: i64) -> AppResult<()> {
+pub async fn delete(state: &Arc<AppState>, user: &AuthUser, act_id: i64) -> AppResult<()> {
     if user.role == UserRole::Admin {
         sqlx::query("DELETE FROM activities WHERE id = $1")
-            .bind(id)
+            .bind(act_id)
             .execute(&state.db)
             .await?;
     } else {
         sqlx::query("DELETE FROM activities WHERE id = $1 AND created_by = $2")
-            .bind(id)
+            .bind(act_id)
             .bind(user.user_id)
             .execute(&state.db)
             .await?;

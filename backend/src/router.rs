@@ -10,6 +10,7 @@ use crate::deals::router::router as deals_router;
 use crate::health::router::router as health_router;
 use crate::leads::router::router as leads_router;
 use crate::login::router::router as login_router;
+use crate::reports::router::router as reports_router;
 use crate::user::router::router as user_router;
 
 pub fn create_router(state: Arc<AppState>) -> Router {
@@ -21,6 +22,7 @@ pub fn create_router(state: Arc<AppState>) -> Router {
         .merge(customer_router())
         .merge(deals_router())
         .merge(activities_router())
+        .merge(reports_router())
         .layer(TraceLayer::new_for_http())
         .with_state(state)
         .fallback(not_found)
